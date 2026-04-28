@@ -1047,6 +1047,34 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
     .creator a:hover {
       text-decoration: underline;
     }
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      background: #fff;
+      gap: 2px;
+    }
+    .lang-switch button {
+      min-height: 28px;
+      border-radius: 999px;
+      padding: 0 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #fff;
+    }
     .social-link {
       display: inline-flex;
       align-items: center;
@@ -1305,6 +1333,12 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
       .creator {
         white-space: normal;
       }
+      .header-tools {
+        justify-content: flex-start;
+      }
+      .lang-switch button {
+        width: auto;
+      }
       .social-text {
         overflow-wrap: anywhere;
       }
@@ -1322,63 +1356,69 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
         <div class="brand-mark">RB</div>
         <div class="brand-copy">
           <h1>RealityBox</h1>
-          <span>自托管加密代理节点配置</span>
+          <span data-i18n="subtitle">自托管加密代理节点配置</span>
         </div>
       </div>
-      <div class="creator">
-        <span>by 0xSissi</span>
-        <a class="social-link" href="https://x.com/luoluo3311" target="_blank" rel="noreferrer" aria-label="在 X / Twitter 上找到 0xSissi">
-          <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/>
-          </svg>
-          <span class="social-text">@luoluo3311</span>
-        </a>
+      <div class="header-tools">
+        <div class="lang-switch" aria-label="Language">
+          <button id="langZh" type="button" class="active">中文</button>
+          <button id="langEn" type="button">EN</button>
+        </div>
+        <div class="creator">
+          <span>by 0xSissi</span>
+          <a class="social-link" href="https://x.com/luoluo3311" target="_blank" rel="noreferrer" aria-label="Find 0xSissi on X / Twitter">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/>
+            </svg>
+            <span class="social-text">@luoluo3311</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
   <main class="wrap">
     <div class="grid">
       <section>
-        <h2>快速安装</h2>
-        <label>服务器 IP 或域名</label>
+        <h2 data-i18n="quickInstall">快速安装</h2>
+        <label data-i18n="serverAddress">服务器 IP 或域名</label>
         <input id="sshHost" placeholder="1.2.3.4 或 example.com" autocomplete="off">
-        <label>root 密码</label>
+        <label data-i18n="rootPassword">root 密码</label>
         <input id="sshPassword" type="password" autocomplete="current-password">
-        <p class="hint">默认使用 root、SSH 22 端口，在自有服务器上部署 VLESS + Reality 加密代理服务。</p>
+        <p class="hint" data-i18n="quickHint">默认使用 root、SSH 22 端口，在自有服务器上部署 VLESS + Reality 加密代理服务。</p>
 
         <details>
-          <summary>高级设置</summary>
+          <summary data-i18n="advanced">高级设置</summary>
           <div class="row">
             <div>
-              <label>SSH 端口</label>
+              <label data-i18n="sshPort">SSH 端口</label>
               <input id="sshPort" type="number" value="22">
             </div>
             <div>
-              <label>SSH 用户</label>
+              <label data-i18n="sshUser">SSH 用户</label>
               <input id="sshUser" value="root" autocomplete="username">
             </div>
           </div>
-          <label>私钥内容</label>
-          <textarea id="privateKey" placeholder="使用密码登录可以留空"></textarea>
-          <label class="check"><input id="noSudo" type="checkbox">不使用 sudo</label>
+          <label data-i18n="privateKey">私钥内容</label>
+          <textarea id="privateKey" data-i18n-placeholder="privateKeyPlaceholder" placeholder="使用密码登录可以留空"></textarea>
+          <label class="check"><input id="noSudo" type="checkbox"><span data-i18n="noSudo">不使用 sudo</span></label>
 
           <div class="row">
             <div>
-              <label>客户端连接地址</label>
-              <input id="publicServer" placeholder="留空则使用服务器 IP">
+              <label data-i18n="clientAddress">客户端连接地址</label>
+              <input id="publicServer" data-i18n-placeholder="clientAddressPlaceholder" placeholder="留空则使用服务器 IP">
             </div>
             <div>
-              <label>监听端口</label>
+              <label data-i18n="listenPort">监听端口</label>
               <input id="listenPort" type="number" value="443">
             </div>
           </div>
           <div class="row">
             <div>
-              <label>节点名称</label>
+              <label data-i18n="nodeName">节点名称</label>
               <input id="nodeName" value="sing-box-reality">
             </div>
             <div>
-              <label>用户名称</label>
+              <label data-i18n="clientName">用户名称</label>
               <input id="clientName" value="default">
             </div>
           </div>
@@ -1388,40 +1428,40 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
               <input id="sni" value="www.microsoft.com">
             </div>
             <div>
-              <label>Reality 握手地址</label>
+              <label data-i18n="handshake">Reality 握手地址</label>
               <input id="handshake" value="www.microsoft.com:443">
             </div>
           </div>
-          <label>客户端指纹</label>
+          <label data-i18n="fingerprint">客户端指纹</label>
           <input id="clientFingerprint" value="chrome">
         </details>
         <div class="actions">
-          <button id="setupBtn">安装并生成</button>
-          <button class="secondary" id="clearBtn" type="button">清空结果</button>
-          <button class="danger" id="exitBtn" type="button">退出程序</button>
+          <button id="setupBtn" data-i18n="install">安装并生成</button>
+          <button class="secondary" id="clearBtn" type="button" data-i18n="clear">清空结果</button>
+          <button class="danger" id="exitBtn" type="button" data-i18n="exit">退出程序</button>
         </div>
       </section>
 
       <section class="result">
-        <h2>结果</h2>
-        <div id="status" class="status">填写 IP 和 root 密码后开始安装。</div>
+        <h2 data-i18n="results">结果</h2>
+        <div id="status" class="status" data-i18n="ready">填写 IP 和 root 密码后开始安装。</div>
         <div id="progress" class="progress"><div id="progressFill" class="progress-fill"></div></div>
         <img id="qr" class="qr" alt="Client configuration QR">
 
         <div id="uriBlock" class="output-block">
-          <div class="copyline"><strong>兼容客户端链接</strong><button data-copy="uri">复制</button></div>
+          <div class="copyline"><strong data-i18n="clientUri">兼容客户端链接</strong><button data-copy="uri" data-i18n="copy">复制</button></div>
           <pre id="uri"></pre>
         </div>
         <div id="clashBlock" class="output-block">
-          <div class="copyline"><strong>Mihomo / Clash Verge YAML</strong><button data-copy="clash">复制</button></div>
+          <div class="copyline"><strong>Mihomo / Clash Verge YAML</strong><button data-copy="clash" data-i18n="copy">复制</button></div>
           <pre id="clash"></pre>
         </div>
         <div id="subBlock" class="output-block">
-          <div class="copyline"><strong>Base64 订阅内容</strong><button data-copy="sub">复制</button></div>
+          <div class="copyline"><strong data-i18n="subscription">Base64 订阅内容</strong><button data-copy="sub" data-i18n="copy">复制</button></div>
           <pre id="sub"></pre>
         </div>
         <div id="logBlock" class="output-block">
-          <div class="copyline"><strong>安装日志</strong><button data-copy="log">复制</button></div>
+          <div class="copyline"><strong data-i18n="installLog">安装日志</strong><button data-copy="log" data-i18n="copy">复制</button></div>
           <pre id="log"></pre>
         </div>
       </section>
@@ -1431,6 +1471,121 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
   <script>
     const $ = (id) => document.getElementById(id);
     const fields = ["sshHost","sshPort","sshUser","sshPassword","privateKey","publicServer","listenPort","nodeName","clientName","sni","handshake","clientFingerprint"];
+    const copyButtons = () => document.querySelectorAll("[data-copy]");
+    let currentLang = localStorage.getItem("realitybox.lang") || "zh";
+    const i18n = {
+      zh: {
+        subtitle: "自托管加密代理节点配置",
+        quickInstall: "快速安装",
+        serverAddress: "服务器 IP 或域名",
+        rootPassword: "root 密码",
+        quickHint: "默认使用 root、SSH 22 端口，在自有服务器上部署 VLESS + Reality 加密代理服务。",
+        advanced: "高级设置",
+        sshPort: "SSH 端口",
+        sshUser: "SSH 用户",
+        privateKey: "私钥内容",
+        privateKeyPlaceholder: "使用密码登录可以留空",
+        noSudo: "不使用 sudo",
+        clientAddress: "客户端连接地址",
+        clientAddressPlaceholder: "留空则使用服务器 IP",
+        listenPort: "监听端口",
+        nodeName: "节点名称",
+        clientName: "用户名称",
+        handshake: "Reality 握手地址",
+        fingerprint: "客户端指纹",
+        install: "安装并生成",
+        clear: "清空结果",
+        exit: "退出程序",
+        results: "结果",
+        ready: "填写 IP 和 root 密码后开始安装。",
+        clientUri: "兼容客户端链接",
+        subscription: "Base64 订阅内容",
+        installLog: "安装日志",
+        copy: "复制",
+        copied: "已复制",
+        connecting: "正在连接服务器并安装 sing-box，通常需要几十秒...",
+        backendDown: "本地程序接口没有响应，请关闭后重新打开程序。",
+        localDisconnected: "本地程序连接断开了。请关闭这个窗口，重新打开程序；如果还出现，请看程序同目录下的 RealityBox 日志。",
+        done: "完成。可以扫码，或复制兼容客户端配置。",
+        installFailed: "安装失败",
+        exiting: "正在退出程序，可以关闭这个浏览器页面。"
+      },
+      en: {
+        subtitle: "Self-hosted encrypted proxy endpoint setup",
+        quickInstall: "Quick Setup",
+        serverAddress: "Server IP or domain",
+        rootPassword: "root password",
+        quickHint: "Defaults use root, SSH port 22, and deploy a VLESS + Reality encrypted proxy service on your own server.",
+        advanced: "Advanced Settings",
+        sshPort: "SSH port",
+        sshUser: "SSH user",
+        privateKey: "Private key",
+        privateKeyPlaceholder: "Leave empty when using password login",
+        noSudo: "Do not use sudo",
+        clientAddress: "Client connection address",
+        clientAddressPlaceholder: "Leave empty to use the server IP",
+        listenPort: "Listen port",
+        nodeName: "Node name",
+        clientName: "User name",
+        handshake: "Reality handshake address",
+        fingerprint: "Client fingerprint",
+        install: "Install and Generate",
+        clear: "Clear Results",
+        exit: "Exit App",
+        results: "Results",
+        ready: "Enter the server IP and root password to begin.",
+        clientUri: "Compatible client URI",
+        subscription: "Base64 subscription",
+        installLog: "Install log",
+        copy: "Copy",
+        copied: "Copied",
+        connecting: "Connecting to the server and installing sing-box. This usually takes a few seconds...",
+        backendDown: "The local app backend did not respond. Please close and reopen RealityBox.",
+        localDisconnected: "The local app disconnected. Close this page and reopen RealityBox. If it happens again, check the RealityBox log next to the app.",
+        done: "Done. Scan the QR code or copy a compatible client configuration.",
+        installFailed: "Installation failed",
+        exiting: "Exiting RealityBox. You can close this browser page."
+      }
+    };
+    const serverMessageMap = {
+      "正在连接 SSH...": { en: "Connecting over SSH..." },
+      "正在初始化服务器依赖...": { en: "Preparing server dependencies..." },
+      "正在安装或确认 sing-box...": { en: "Installing or checking sing-box..." },
+      "正在生成 Reality 密钥...": { en: "Generating Reality keys..." },
+      "正在写入 sing-box 配置...": { en: "Writing sing-box configuration..." },
+      "正在校验配置...": { en: "Checking configuration..." },
+      "正在启动 sing-box 服务...": { en: "Starting sing-box service..." },
+      "正在自动修复防火墙规则...": { en: "Repairing firewall rules..." },
+      "正在自检服务和端口监听...": { en: "Checking service status and listening port..." },
+      "完成。可以扫码，或复制兼容客户端配置。": { en: i18n.en.done }
+    };
+
+    function t(key) {
+      return i18n[currentLang][key] || i18n.zh[key] || key;
+    }
+
+    function translateServerMessage(message) {
+      if (currentLang === "zh") return message;
+      return (serverMessageMap[message] && serverMessageMap[message][currentLang]) || message;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("realitybox.lang", lang);
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      $("langZh").classList.toggle("active", lang === "zh");
+      $("langEn").classList.toggle("active", lang === "en");
+      copyButtons().forEach((button) => button.textContent = t("copy"));
+      if (!$("uri").textContent && !$("log").textContent) {
+        $("status").textContent = t("ready");
+      }
+    }
 
     function payload() {
       const data = {};
@@ -1467,7 +1622,7 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
 
     function clearResult() {
       $("status").className = "status";
-      $("status").textContent = "填写 IP 和 root 密码后开始安装。";
+      $("status").textContent = t("ready");
       $("progress").classList.remove("show");
       $("progressFill").style.width = "0%";
       $("qr").classList.remove("show");
@@ -1478,12 +1633,12 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
     $("setupBtn").addEventListener("click", async () => {
       $("setupBtn").disabled = true;
       $("status").className = "status";
-      $("status").textContent = "正在连接服务器并安装 sing-box，通常需要几十秒...";
+      $("status").textContent = t("connecting");
       $("log").textContent = "";
       setProgress(4);
       try {
         const health = await fetch("/api/health", {cache: "no-store"});
-        if (!health.ok) throw new Error("本地程序接口没有响应，请关闭后重新打开程序。");
+        if (!health.ok) throw new Error(t("backendDown"));
         const res = await fetch("/api/setup", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
@@ -1505,18 +1660,18 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
             const event = JSON.parse(line);
             if (event.type === "status") {
               $("status").className = "status";
-              $("status").textContent = event.message || $("status").textContent;
+              $("status").textContent = event.message ? translateServerMessage(event.message) : $("status").textContent;
               if (event.progress) setProgress(event.progress);
             } else if (event.type === "log") {
               appendLog(event.log || "");
             } else if (event.type === "error") {
               setProgress(event.progress || 100);
-              throw new Error(event.message || "安装失败");
+              throw new Error(event.message || t("installFailed"));
             } else if (event.type === "result") {
               setProgress(100);
               showResult(event.data);
               $("status").className = "status";
-              $("status").textContent = event.message || "完成。可以扫码，或复制兼容客户端配置。";
+              $("status").textContent = event.message ? translateServerMessage(event.message) : t("done");
             }
           }
         }
@@ -1524,7 +1679,7 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
         $("status").className = "status error";
         const message = String(err.message || err);
         $("status").textContent = message.includes("Failed to fetch")
-          ? "本地程序连接断开了。请关闭这个窗口，重新打开程序；如果还出现，请看程序同目录下的 singbox-reality-gui.log。"
+          ? t("localDisconnected")
           : message;
       } finally {
         $("setupBtn").disabled = false;
@@ -1532,23 +1687,26 @@ var pageTemplate = template.Must(template.New("page").Parse(`<!doctype html>
     });
 
     $("clearBtn").addEventListener("click", clearResult);
+    $("langZh").addEventListener("click", () => applyLanguage("zh"));
+    $("langEn").addEventListener("click", () => applyLanguage("en"));
     $("exitBtn").addEventListener("click", async () => {
       $("exitBtn").disabled = true;
       $("status").className = "status";
-      $("status").textContent = "正在退出程序，可以关闭这个浏览器页面。";
+      $("status").textContent = t("exiting");
       try {
         await fetch("/api/shutdown", {method: "POST"});
       } catch (_) {
       }
     });
-    document.querySelectorAll("[data-copy]").forEach((button) => {
+    copyButtons().forEach((button) => {
       button.addEventListener("click", async () => {
         const map = {uri: "uri", clash: "clash", sub: "sub", log: "log"};
         await navigator.clipboard.writeText($(map[button.dataset.copy]).textContent);
-        button.textContent = "已复制";
-        setTimeout(() => button.textContent = "复制", 1200);
+        button.textContent = t("copied");
+        setTimeout(() => button.textContent = t("copy"), 1200);
       });
     });
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>`))

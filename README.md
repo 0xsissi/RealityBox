@@ -2,48 +2,145 @@
 
 RealityBox is a lightweight desktop helper for deploying a private, self-hosted encrypted proxy endpoint on a server you control.
 
+RealityBox 是一个轻量桌面工具，用于在你拥有管理权限的服务器上部署私有的自托管加密代理节点。
+
 Created by [0xSissi · @luoluo3311](https://x.com/luoluo3311)
 
-## What It Does
+## 中文说明
 
-RealityBox connects to your own Linux server over SSH, installs sing-box, configures a VLESS + Reality inbound, starts the service, runs basic self-checks, and generates client-ready configuration output.
+### 它能做什么
 
-It is designed for legitimate administration of servers and networks you are authorized to use.
+RealityBox 会通过 SSH 连接到你的 Linux 服务器，自动安装 sing-box，配置 VLESS + Reality 服务，启动服务，执行基础自检，并生成客户端可用的连接配置。
 
-## Features
+请仅在你有权限管理的服务器和网络环境中使用。
 
-- Simple GUI for Windows and macOS
-- No Python, Node.js, or Go required for end users
-- One-screen quick setup with advanced options available
-- Automatic sing-box installation on common Linux distributions
-- Firewall repair for common server-side firewalls
-- Service and port-listening checks after installation
-- Client URI, QR code, and Mihomo / Clash Verge YAML output
+### 怎么使用
 
-## Usage
+1. 下载对应系统的文件：
 
-Download and run the build for your system:
+   ```text
+   Windows: RealityBox-windows-amd64.zip
+   macOS:   RealityBox-macOS-universal.zip
+   ```
+
+2. 解压后运行 RealityBox。
+
+3. 程序会打开本地页面：
+
+   ```text
+   http://127.0.0.1:18765
+   ```
+
+4. 普通新服务器只需要填写：
+
+   ```text
+   服务器 IP 或域名
+   root 密码
+   ```
+
+5. 点击“安装并生成”。
+
+6. 完成后可以使用：
+
+   - 二维码
+   - 兼容客户端链接
+   - Mihomo / Clash Verge YAML
+   - Base64 订阅内容
+
+### 高级设置
+
+通常不需要改。如果你的服务器不是默认配置，可以展开“高级设置”调整：
+
+- SSH 端口
+- SSH 用户
+- 私钥登录
+- 监听端口
+- 客户端连接地址
+- SNI / Reality 握手地址
+- 客户端指纹
+
+### 连接失败怎么办
+
+RealityBox 会自动处理服务器系统内常见防火墙规则，例如 ufw、firewalld、iptables 和部分 nftables 配置。
+
+如果客户端仍然超时，请到云服务商控制台检查安全组或防火墙，确认已放行安装时使用的 TCP 端口，默认是：
 
 ```text
-dist/RealityBox.exe
-dist/RealityBox
-dist/RealityBox.app
+TCP 443
 ```
 
-The app opens a local page at:
+### 退出程序
+
+页面里有“退出程序”按钮。点击后可以关闭浏览器页面。
+
+## English Guide
+
+### What It Does
+
+RealityBox connects to your Linux server over SSH, installs sing-box, configures a VLESS + Reality service, starts it, runs basic checks, and generates client-ready configuration output.
+
+Use it only on servers and networks where you have permission.
+
+### How To Use
+
+1. Download the build for your system:
+
+   ```text
+   Windows: RealityBox-windows-amd64.zip
+   macOS:   RealityBox-macOS-universal.zip
+   ```
+
+2. Extract and run RealityBox.
+
+3. The app opens a local page:
+
+   ```text
+   http://127.0.0.1:18765
+   ```
+
+4. For a typical new server, enter:
+
+   ```text
+   Server IP or domain
+   root password
+   ```
+
+5. Click "Install and Generate".
+
+6. When finished, use one of the generated outputs:
+
+   - QR code
+   - Compatible client URI
+   - Mihomo / Clash Verge YAML
+   - Base64 subscription content
+
+### Advanced Settings
+
+Most users do not need these. Expand "Advanced Settings" if your server uses custom settings:
+
+- SSH port
+- SSH user
+- Private key login
+- Listen port
+- Client connection address
+- SNI / Reality handshake address
+- Client fingerprint
+
+### If The Client Cannot Connect
+
+RealityBox automatically repairs common server-side firewall rules, including ufw, firewalld, iptables, and some nftables setups.
+
+If the client still times out, check your cloud provider's security group or firewall panel and allow inbound TCP traffic on the configured service port. The default is:
 
 ```text
-http://127.0.0.1:18765
+TCP 443
 ```
 
-For a typical new server, enter:
+### Exit
 
-- Server IP or domain
-- root password
+Use the "Exit App" button in the page, then close the browser tab.
 
-RealityBox uses secure defaults and keeps advanced settings folded away unless you need them.
-
-## Build
+## Build From Source
 
 Current platform:
 
@@ -65,12 +162,6 @@ GOOS=darwin GOARCH=amd64 go build -o dist/RealityBox-darwin-amd64 .
 lipo -create -output dist/RealityBox dist/RealityBox-darwin-arm64 dist/RealityBox-darwin-amd64
 ```
 
-## Notes
-
-RealityBox can repair firewall rules inside the server operating system, such as ufw, firewalld, iptables, and common nftables setups.
-
-Cloud provider security groups are managed outside the server and cannot be changed from inside the VPS. If a client cannot connect after installation, check the provider console and allow inbound TCP traffic on the configured service port.
-
 ## Compliance
 
-Use RealityBox only on servers and networks where you have permission. You are responsible for following applicable laws, service provider terms, and organizational security policies.
+RealityBox is intended for legitimate server administration and private network access on infrastructure you control. You are responsible for following applicable laws, service provider terms, and organizational security policies.
