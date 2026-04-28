@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="RealityBox">
+  <rect width="256" height="256" rx="52" fill="#0f6f6d"/>
+  <path d="M68 86h120M68 128h120M68 170h120" stroke="#d9fffb" stroke-width="12" stroke-linecap="round" opacity=".42"/>
+  <circle cx="74" cy="86" r="18" fill="#ffffff"/>
+  <circle cx="182" cy="128" r="18" fill="#ffffff"/>
+  <circle cx="92" cy="170" r="18" fill="#ffffff"/>
+  <text x="128" y="146" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="800" fill="#ffffff" letter-spacing="0">RB</text>
+</svg>
